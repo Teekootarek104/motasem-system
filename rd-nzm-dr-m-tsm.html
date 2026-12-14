@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="نسخة عرض لنظام إدارة معتصم الداخلي للمالك والمدير">
+<link rel="icon" href="data:,">
+<title>عرض نظام إدارة معتصم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-950:#0b2e25; --green-900:#0e3b2e; --green-800:#14532d; --green-700:#17624a;
+  --green-100:#dcebe2; --green-50:#eef5ef;
+  --gold:#c9a24b; --gold-2:#e3c878; --gold-soft:#f3e7c8;
+  --cream:#f7f1e3; --paper:#fffdf7; --ink:#17231e; --muted:#5d6b63; --line:#e2d9c4;
+  --red:#a83a32; --amber:#9a6a12; --blue:#245b78;
+  --radius:18px; --shadow:0 10px 30px rgba(11,46,37,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.num{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif}
+button{font:inherit;min-height:44px;cursor:pointer}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 28px);margin-inline:auto}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--green-950),var(--green-800) 70%,#1a6b4c);color:#fbf7ea;padding:34px 0 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:300px;height:300px;border:1px solid rgba(227,200,120,.35);border-radius:50%;box-shadow:0 0 0 34px rgba(227,200,120,.05),0 0 0 78px rgba(227,200,120,.04)}
+.hero .wrap{position:relative;z-index:1}
+.brand-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-mark{width:58px;height:58px;border:1.5px solid var(--gold);border-radius:16px;display:grid;place-items:center;font-family:Cairo,sans-serif;font-weight:900;font-size:1.55rem;color:var(--gold-2);background:rgba(255,255,255,.04)}
+.brand-name{font-family:Cairo,sans-serif;font-weight:900;font-size:1.7rem;line-height:1.15}
+.brand-sub{color:#cfe0d4;font-size:.92rem}
+.hero h1{font-size:clamp(1.75rem,5.4vw,3rem);font-weight:900;line-height:1.3;margin:22px 0 8px;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p.lead{color:#e6efe7;max-width:62ch;margin:0 0 18px;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(227,200,120,.55);color:#f6ecc9;border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.05)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.kpi{background:rgba(255,253,247,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:14px 16px}
+.kpi .v{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(1.45rem,4.6vw,2.1rem);color:#fff;line-height:1.2}
+.kpi .v small{font-size:.95rem;color:var(--gold-2);font-weight:700}
+.kpi .l{color:#cfe0d4;font-size:.88rem}
+.kpi .tag{display:inline-block;margin-top:6px;font-size:.74rem;font-weight:700;color:var(--green-950);background:var(--gold-2);border-radius:999px;padding:1px 9px}
+
+/* ---------- Nav ---------- */
+.nav-shell{background:rgba(247,241,227,.94);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.nav-shell{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}}
+nav.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0}
+.tab{border:1px solid var(--line);background:var(--paper);color:var(--green-900);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem;transition:background .15s,color .15s}
+.tab:hover{border-color:var(--gold)}
+.tab[aria-selected="true"]{background:var(--green-900);color:#fbf7ea;border-color:var(--green-900)}
+
+/* ---------- Panels ---------- */
+main{padding:26px 0 10px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+.panel-head{margin-bottom:18px}
+.panel-head h2{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:var(--green-950);margin:0 0 4px}
+.panel-head p{margin:0;color:var(--muted);max-width:68ch}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:1.08rem;font-weight:800;color:var(--green-950)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card .icon{width:42px;height:42px;border-radius:12px;background:var(--green-50);border:1px solid var(--green-100);display:grid;place-items:center;margin-bottom:10px}
+.card .icon svg{width:22px;height:22px;stroke:var(--green-800);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.demo-tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--amber);background:#fbf0d3;border:1px dashed #d9b95c;border-radius:999px;padding:1px 10px;vertical-align:middle}
+.real-tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--green-800);background:var(--green-100);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.section-title{font-size:1.2rem;font-weight:900;color:var(--green-950);margin:26px 0 12px}
+ul.ticks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+ul.ticks li{padding-inline-start:26px;position:relative;color:#33413a;font-size:.95rem}
+ul.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--green-100);color:var(--green-800);font-size:.72rem;font-weight:900;display:grid;place-items:center}
+
+/* bars */
+.bar-row{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;margin-top:12px;font-size:.92rem}
+.bar-track{height:14px;background:var(--green-50);border:1px solid var(--green-100);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.bar-fill.green{background:linear-gradient(90deg,var(--green-800),var(--green-700))}
+.bar-val{font-family:Cairo,sans-serif;font-weight:800;color:var(--green-950);white-space:nowrap}
+
+/* timeline / rows */
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #efe7d2}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row:first-of-type{padding-top:2px}
+.time{font-family:Cairo,sans-serif;font-weight:800;color:var(--green-800);background:var(--green-50);border:1px solid var(--green-100);border-radius:10px;padding:2px 10px;white-space:nowrap;font-size:.9rem}
+.row .body{flex:1;min-width:0}
+.row .body b{display:block;color:var(--ink)}
+.row .body span{color:var(--muted);font-size:.9rem}
+.pill{font-size:.76rem;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill.ok{background:var(--green-100);color:var(--green-800)}
+.pill.wait{background:#fbf0d3;color:var(--amber)}
+.pill.late{background:#f7dedb;color:var(--red)}
+.pill.info{background:#ddeaf1;color:var(--blue)}
+
+/* pipeline */
+.pipe{display:grid;gap:10px}
+@media(min-width:760px){.pipe{grid-template-columns:repeat(5,1fr)}}
+.stage{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:14px}
+.stage:nth-child(2){border-top-color:#b7c9a8}.stage:nth-child(3){border-top-color:var(--green-700)}
+.stage:nth-child(4){border-top-color:var(--green-900)}.stage:nth-child(5){border-top-color:var(--gold)}
+.stage b{font-family:Cairo,sans-serif;color:var(--green-950)}
+.stage p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:Cairo,sans-serif;font-weight:800;color:var(--green-950)}
+.formula .f{background:var(--green-50);border:1px solid var(--green-100);border-radius:12px;padding:8px 14px}
+.formula .op{color:var(--gold);font-size:1.2rem}
+.formula .f.result{background:var(--green-900);color:#fbf7ea;border-color:var(--green-900)}
+
+/* price list */
+.price-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid #efe7d2}
+.price-row:last-child{border-bottom:0}
+.price-row .name b{color:var(--ink)}
+.price-row .name span{display:block;color:var(--muted);font-size:.86rem}
+.price{font-family:Cairo,sans-serif;font-weight:900;color:var(--green-800);white-space:nowrap;font-size:1.05rem}
+.price small{font-weight:700;color:var(--muted);font-size:.78rem}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.filter-btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:700;color:var(--green-900)}
+.filter-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2c2105}
+.cat-block{display:none}
+.cat-block.show{display:block}
+
+/* automation flow */
+.flow{display:grid;gap:0}
+.node{display:flex;gap:14px;align-items:flex-start}
+.node .dot{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;font-family:Cairo,sans-serif;font-weight:900;color:var(--muted);transition:all .3s;position:relative;z-index:1}
+.node .txt{padding-bottom:22px;flex:1}
+.node .txt b{color:var(--ink)}
+.node .txt span{display:block;color:var(--muted);font-size:.9rem}
+.node:not(:last-child) .dot::after{content:"";position:absolute;top:40px;inset-inline-start:50%;width:2px;height:calc(100% + 20px);background:var(--line)}
+.node.done .dot{background:var(--green-800);border-color:var(--green-800);color:#fff}
+.node.running .dot{border-color:var(--gold);color:var(--amber);box-shadow:0 0 0 5px rgba(201,162,75,.18)}
+.btn{background:var(--green-900);color:#fbf7ea;border:0;border-radius:12px;padding:10px 22px;font-weight:800;font-family:Cairo,sans-serif}
+.btn:hover{background:var(--green-800)}
+.btn.gold{background:var(--gold);color:#2c2105}
+.btn:disabled{opacity:.55;cursor:default}
+.note{background:var(--gold-soft);border:1px solid #e4d194;border-radius:14px;padding:14px 16px;color:#4d3d10;font-size:.94rem}
+.note b{color:#3a2d08}
+
+/* matrix */
+.matrix{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.mrow.head{background:var(--green-900);color:#fbf7ea;font-weight:800;font-family:Cairo,sans-serif}
+.mrow .c{text-align:center;min-width:52px}
+.yes{color:var(--green-700);font-weight:900}.no{color:#b9b2a0}
+
+footer{background:var(--green-950);color:#d8e6dc;margin-top:44px;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer h2{color:#fbf7ea;font-size:1.35rem;margin:0 0 6px;font-weight:900}
+footer p{margin:0 0 16px;color:#b9cec0;max-width:64ch}
+footer ol{margin:0;padding-inline-start:22px;display:grid;gap:6px;color:#e6efe7}
+footer .fine{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.86rem;color:#9db8a8}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">م</div>
+      <div>
+        <div class="brand-name">معتصم</div>
+        <div class="brand-sub">صالون وتجهيز عرسان · الشبكية الفرنسية · SMP</div>
+      </div>
+    </div>
+    <h1>نظام إدارة البراند كله <em>في مكان واحد</em></h1>
+    <p class="lead">نسخة عرض للنظام الداخلي المخصص لصاحب البراند والمدير: العملاء والحجوزات، الإعلانات والصرف، المالية والربح، المحتوى، المخزون، الموظفون، والتقارير — بصلاحيات واضحة وسجل لكل حركة.</p>
+    <div class="chips">
+      <span class="chip">نسخة عرض للتصفح فقط</span>
+      <span class="chip">للمالك والمدير</span>
+      <span class="chip">بدون بيانات عملاء</span>
+      <span class="chip">الأمثلة التشغيلية موسومة «تجريبي»</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">195,790</div><div class="l">مشاهدة على الصفحات الثلاث في 30 يوم</div><span class="tag">رقم حقيقي</span></div>
+      <div class="kpi"><div class="v">1,076</div><div class="l">محادثة رسائل في 30 يوم — حوالي 36 محادثة يوميًا</div><span class="tag">رقم حقيقي</span></div>
+      <div class="kpi"><div class="v">84</div><div class="l">خدمة وباقة في الكتالوج بأسعار مؤكدة</div><span class="tag">جاهز في النظام</span></div>
+      <div class="kpi"><div class="v">3 <small>فروع</small></div><div class="l">المهندسين (فرعان) ومدينة نصر</div><span class="tag">جاهز في النظام</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-shell">
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="أقسام النظام">
+      <button class="tab" role="tab" aria-selected="true" data-panel="today">لوحة اليوم</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="clients">العملاء والحجوزات</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="ads">الإعلانات والصرف</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="finance">المالية والربح</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="content">المحتوى</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="catalog">الكتالوج والفروع</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="stock">المخزون</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="staff">الموظفون</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="reports">التقارير</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="automation">الأتمتة وn8n</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="ops">مركز العمليات والإضافات</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ TODAY ============ -->
+<section class="panel active" id="panel-today" role="tabpanel">
+  <div class="panel-head">
+    <h2>لوحة اليوم</h2>
+    <p>أول شاشة تفتح الصبح: وضع الصفحات الحقيقي، حجوزات اليوم، اللي محتاج رد، وأهم قرارات مطلوبة — من غير ما تلف على كل قسم.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>خط الأساس الحقيقي — آخر 30 يوم <span class="real-tag">أرقام حقيقية</span></h3>
+      <p>مشاهدات الصفحات الثلاث قبل أي صرف إعلاني جديد. النظام يقارن كل شهر جديد بخط الأساس ده.</p>
+      <div class="bar-row"><span>الشبكية</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">84,596</span></div>
+      <div class="bar-row"><span>الصالون والعرسان</span><div class="bar-track"><div class="bar-fill green" style="width:80%"></div></div><span class="bar-val">67,391</span></div>
+      <div class="bar-row"><span>SMP</span><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><span class="bar-val">43,803</span></div>
+      <div class="bar-row"><span>محادثات الرسائل</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><span class="bar-val">1,076</span></div>
+      <p style="margin-top:12px">المحادثات: الشبكية 412 · الصالون 382 · SMP 282. كل محادثة من دول فرصة حجز — والنظام يتابعها لحد ما تتحول أو تتقفل بسبب واضح.</p>
+    </div>
+
+    <div class="card">
+      <h3>حجوزات اليوم <span class="demo-tag">مثال تجريبي</span></h3>
+      <div class="row"><span class="time">12:00</span><div class="body"><b>تجربة شبكية مجانية — فرع المهندسين</b><span>عميل تجريبي · عربون مدفوع · تذكير اتبعت</span></div><span class="pill ok">مؤكد</span></div>
+      <div class="row"><span class="time">14:30</span><div class="body"><b>جلسة SMP — تقييم حالة</b><span>عميل تجريبي · بانتظار تأكيد الواتساب</span></div><span class="pill wait">بانتظار تأكيد</span></div>
+      <div class="row"><span class="time">18:00</span><div class="body"><b>باكدج العريس الذهبي</b><span>عميل تجريبي · ساونا وجاكوزي محجوزين</span></div><span class="pill ok">مؤكد</span></div>
+      <div class="row"><span class="time">20:00</span><div class="body"><b>متابعة صيانة شبكية</b><span>عميل تجريبي · ضمن الضمان</span></div><span class="pill info">متابعة</span></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">تنبيهات التشغيل</h3>
+  <div class="grid g3">
+    <div class="card"><h3>محادثات بلا رد <span class="demo-tag">تجريبي</span></h3><p>أي محادثة تعدي مهلة الرد المتفق عليها تظهر هنا بالأحمر لحد ما تترد أو تتحول لحجز.</p></div>
+    <div class="card"><h3>حجوزات بكرة غير مؤكدة <span class="demo-tag">تجريبي</span></h3><p>قائمة تأكيدات الغد جاهزة برسائل واتساب مكتوبة، عشان نقلل الغياب المفاجئ.</p></div>
+    <div class="card"><h3>قرارات اليوم <span class="demo-tag">تجريبي</span></h3><p>النظام يجمع أهم 3 قرارات مطلوبة من المالك: اعتماد خصم، صرف إعلان، أو طلب مخزون.</p></div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="panel" id="panel-clients" role="tabpanel">
+  <div class="panel-head">
+    <h2>العملاء والحجوزات</h2>
+    <p>كل عميل له ملف واحد: مصدره، خدمته، حجوزاته، مدفوعاته، صوره قبل وبعد بموافقته، ومواعيد صيانته أو جلسته الجاية. مفيش عميل يضيع بين الواتساب والدفاتر.</p>
+  </div>
+
+  <h3 class="section-title">رحلة العميل من أول رسالة لحد المتابعة</h3>
+  <div class="pipe">
+    <div class="stage"><b>1 · سأل</b><p>المحادثة تدخل النظام بمصدرها: صفحة، إعلان، أو ترشيح.</p></div>
+    <div class="stage"><b>2 · اهتم</b><p>درجة اهتمام ومهلة رد، ومتابعة تلقائية لو سكت.</p></div>
+    <div class="stage"><b>3 · حجز</b><p>خدمة وفرع وميعاد وعربون، والسعر يمتلئ من الكتالوج.</p></div>
+    <div class="stage"><b>4 · حضر ودفع</b><p>حضور ومدفوع ومتبقٍ وفاتورة من نفس الشاشة.</p></div>
+    <div class="stage"><b>5 · متابعة</b><p>صيانة شبكية، جلسة SMP تانية، أو عرض رجوع.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>طلبات حجز واردة <span class="demo-tag">مثال تجريبي</span></h3>
+      <div class="row"><div class="body"><b>طلب تجربة شبكية — المهندسين</b><span>وصل من صفحة الشبكية · من 12 دقيقة</span></div><span class="pill late">رد عاجل</span></div>
+      <div class="row"><div class="body"><b>استفسار باكدج عريس — مدينة نصر</b><span>وصل من صفحة الصالون · من ساعة</span></div><span class="pill wait">متابعة</span></div>
+      <div class="row"><div class="body"><b>حجز جلسة SMP — تقييم</b><span>تحول لحجز مؤكد ودفع عربون</span></div><span class="pill ok">اتحول لحجز</span></div>
+    </div>
+    <div class="card">
+      <h3>اللي بيمنع ضياع العملاء</h3>
+      <ul class="ticks">
+        <li>مهلة رد لكل محادثة وتنبيه قبل ما تبرد</li>
+        <li>تذكير قبل الحجز وبعده، ومتابعة للي سأل ومكملش</li>
+        <li>كشف العملاء المكررين ودمج ملفاتهم</li>
+        <li>شرائح عملاء: عرسان، شبكية، SMP، راجعين، نايمين</li>
+        <li>موافقة مكتوبة قبل نشر أي صورة قبل وبعد</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADS ============ -->
+<section class="panel" id="panel-ads" role="tabpanel">
+  <div class="panel-head">
+    <h2>الإعلانات والصرف</h2>
+    <p>كل جنيه إعلان مربوط بنتيجته: كام محادثة، كام حجز، كام عميل دفع فعلًا. الصرف لا يبدأ إلا بعد تجهيز الرد والمتابعة والقياس، وبسقف متفق عليه.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>نقطة البداية <span class="real-tag">أرقام حقيقية</span></h3>
+      <p>الصفحات الثلاث جابت <b>1,076 محادثة</b> و<b>195,790 مشاهدة</b> في 30 يوم. ده خط الأساس اللي أي حملة جديدة هتتقاس عليه: هل الإعلان زوّد المحادثات والحجوزات فعلًا ولا صرف على الفاضي؟</p>
+      <ul class="ticks">
+        <li>سقف صرف يومي لكل خدمة وفرع</li>
+        <li>تكلفة المحادثة والحجز والعميل الدافع</li>
+        <li>قرار واضح في نهاية الاختبار: نكبر، نعدل، أو نوقف</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>حملة تحت الاختبار <span class="demo-tag">مثال تجريبي</span></h3>
+      <div class="row"><div class="body"><b>شبكية — تجربة مجانية</b><span>صرف اليوم ضمن السقف · محادثات وحجوزات بتتسجل</span></div><span class="pill ok">شغالة</span></div>
+      <div class="row"><div class="body"><b>SMP — تقييم حالة</b><span>تكلفة المحادثة أعلى من الحد المتفق عليه</span></div><span class="pill wait">مراجعة</span></div>
+      <div class="row"><div class="body"><b>عرسان — باكدج ذهبي</b><span>متوقفة لحد اعتماد المحتوى الجديد</span></div><span class="pill info">متوقفة</span></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><b>قاعدة الصرف في النظام:</b> لا حملة من غير هدف وسقف ومسؤول رد ومتابعة. لو المحادثات زادت والحجوزات لا، النظام ينبه بدري بدل ما نكتشف آخر الشهر.</div>
+</section>
+
+<!-- ============ FINANCE ============ -->
+<section class="panel" id="panel-finance" role="tabpanel">
+  <div class="panel-head">
+    <h2>المالية والربح</h2>
+    <p>إيراد ومصروف وإعلان ورواتب وصافي — لكل فرع ولكل خدمة. المالك يشوف الربح الحقيقي مش بس الفلوس اللي دخلت.</p>
+  </div>
+
+  <div class="card">
+    <h3>معادلة الربح في النظام</h3>
+    <div class="formula" style="margin-top:12px">
+      <span class="f">إيراد الخدمات والباقات</span><span class="op">−</span>
+      <span class="f">خامات ومستهلكات</span><span class="op">−</span>
+      <span class="f">إعلانات</span><span class="op">−</span>
+      <span class="f">رواتب وعمولات</span><span class="op">−</span>
+      <span class="f">مصروفات تشغيل</span><span class="op">=</span>
+      <span class="f result">صافي ربح الفرع والخدمة</span>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>خزينة وإقفال وردية</h3><p>رصيد بداية، حركات اليوم، تحويلات بين الفروع، وإقفال وردية بمطابقة الكاش والتحويلات.</p></div>
+    <div class="card"><h3>ربحية كل خدمة</h3><p>سعر الخدمة ناقص خاماتها وعمولتها وحصة إعلانها — نعرف إيه بيكسب وإيه بيخسر.</p></div>
+    <div class="card"><h3>نقطة التعادل والتوقع</h3><p>كام حجز محتاجينه شهريًا لتغطية المصروفات، وتوقع نهاية الشهر من إيقاع الحجوزات الحالي.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>ملخص فرع ليوم واحد <span class="demo-tag">مثال تجريبي — أرقام للتوضيح فقط</span></h3>
+    <div class="row"><div class="body"><b>إيراد حجوزات وخدمات</b><span>من فواتير اليوم المؤكدة</span></div><span class="bar-val">10,000 ج</span></div>
+    <div class="row"><div class="body"><b>مصروفات وخامات وإعلان</b><span>مسجلة بمستنداتها</span></div><span class="bar-val">3,400 ج</span></div>
+    <div class="row"><div class="body"><b>صافي اليوم قبل الرواتب</b><span>يترحل لتقرير الشهر والفرع</span></div><span class="bar-val">6,600 ج</span></div>
+  </div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<section class="panel" id="panel-content" role="tabpanel">
+  <div class="panel-head">
+    <h2>المحتوى</h2>
+    <p>ثلاث خدمات، ثلاث صفحات، وحساب إنستجرام وتيك توك واحد منظم بالمنشورات المثبتة والهايلايت والألوان — العميل ما يتلخبطش، وكل محتوى مربوط بسعره ورقم خدمته.</p>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h3>الشبكية الفرنسية</h3><p>«شكلك يرجع، من غير ما حد يلاحظ» — تجربة مجانية، قبل وبعد بموافقة، ورد على الاعتراضات.</p></div>
+    <div class="card"><h3>SMP</h3><p>صبغ مجهري لفروة الرأس: شرح الجلسات، العناية بعد الجلسة، ونتائج بموافقة العملاء.</p></div>
+    <div class="card"><h3>الصالون والعرسان</h3><p>باقات العريس وصحابه، الساونا والجاكوزي في فرعي المهندسين، وموسم رأس السنة.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>تقويم أسبوع <span class="demo-tag">مثال تجريبي</span></h3>
+    <div class="row"><span class="time">السبت</span><div class="body"><b>فيديو تجربة شبكية — وجه البراند</b><span>صفحة الشبكية + ريلز + تيك توك</span></div><span class="pill ok">جاهز</span></div>
+    <div class="row"><span class="time">الاثنين</span><div class="body"><b>شرح جلسة SMP والعناية بعدها</b><span>صفحة SMP + ستوري أسئلة</span></div><span class="pill wait">تصوير</span></div>
+    <div class="row"><span class="time">الأربعاء</span><div class="body"><b>باكدج العريس الذهبي من جوه الفرع</b><span>صفحة الصالون + كاروسيل أسعار</span></div><span class="pill info">مخطط</span></div>
+    <div class="row"><span class="time">الجمعة</span><div class="body"><b>كواليس وكوميديا خفيفة من الفرع</b><span>كل الحسابات</span></div><span class="pill info">مخطط</span></div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="panel" id="panel-catalog" role="tabpanel">
+  <div class="panel-head">
+    <h2>الكتالوج والفروع</h2>
+    <p>84 خدمة وباقة بأسعار مؤكدة داخل النظام، مربوطة بالفرع. اختيار الخدمة في الحجز يملأ السعر تلقائيًا. دي نسخة مختصرة للعرض.</p>
+  </div>
+
+  <div class="filter-row" role="group" aria-label="فلترة الكتالوج">
+    <button class="filter-btn" data-cat="hair" aria-pressed="true">الشبكية</button>
+    <button class="filter-btn" data-cat="smp" aria-pressed="false">SMP</button>
+    <button class="filter-btn" data-cat="groom" aria-pressed="false">باقات العرسان</button>
+    <button class="filter-btn" data-cat="moh" aria-pressed="false">صالون المهندسين</button>
+    <button class="filter-btn" data-cat="nasr" aria-pressed="false">صالون مدينة نصر</button>
+  </div>
+
+  <div class="cat-block show" data-block="hair">
+    <div class="card">
+      <h3>الشبكية الفرنسية <span class="real-tag">أسعار مؤكدة</span></h3>
+      <div class="price-row"><div class="name"><b>فئة اقتصادية</b><span>ضمان 6 شهور</span></div><span class="price">من 4,000 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>فئة متوسطة</b><span>ضمان 12 شهر · خط شعر مخفي</span></div><span class="price">من 7,500 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>VIP Pro</b><span>أعلى فئة</span></div><span class="price">من 14,000 <small>ج</small></span></div>
+      <p style="margin-top:12px">التركيب وأول صيانة مجانًا، وتجربة مجانية داخل الصالون قبل القرار. الحجز اليومي من 10 صباحًا لـ10 مساءً.</p>
+    </div>
+  </div>
+
+  <div class="cat-block" data-block="smp">
+    <div class="card">
+      <h3>SMP — صبغ مجهري لفروة الرأس <span class="real-tag">أسعار مؤكدة</span></h3>
+      <div class="price-row"><div class="name"><b>الجلسة الواحدة</b><span>حسب الحالة والمساحة</span></div><span class="price">3,000 – 5,500 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>الجلسة الثانية</b><span>خصم على سعر الجلسة</span></div><span class="price">خصم 30%</span></div>
+      <p style="margin-top:12px">إرشادات العناية بعد الجلسة محفوظة في النظام وبتتبعت للعميل بعد كل جلسة، مع تذكير بميعاد الجلسة التالية.</p>
+    </div>
+  </div>
+
+  <div class="cat-block" data-block="groom">
+    <div class="card">
+      <h3>باقات العرسان والدلع <span class="real-tag">أسعار مؤكدة</span></h3>
+      <div class="price-row"><div class="name"><b>باكدج صاحب العريس</b><span>قص ودقن وتنظيف بشرة واستشوار</span></div><span class="price">500 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج صحاب العريس</b><span>قص ودقن وتنظيف بشرة بخار وفوطة نعناع واسكرب واستشوار</span></div><span class="price">499 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>الباكدج الفضية</b><span>شعر ودقن وصبغة وتنظيف بشرة 13 مرحلة وشمع وحمام زيت</span></div><span class="price">999 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج العريس الذهبي</b><span>تنظيف هيدروفيشيال 13 مرحلة وباديكير ومساج 30 دقيقة وليفة مغربي</span></div><span class="price">1,700 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج الروقان</b><span>سبا كاملة: مساج وساونا وجاكوزي وحمام مغربي</span></div><span class="price">1,700 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج العريس السوبر</b><span>بروتين وتنظيف 13 مرحلة ومساج وليفة مغربي وشاور</span></div><span class="price">2,000 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج صحاب العريس — 3 أفراد</b><span>سبا وساونا وجاكوزي وحمام مغربي للثلاثة</span></div><span class="price">2,000 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج الدلع</b><span>هيدروفيشيال 10 مراحل وأوكسجينيو وسبا ومساج</span></div><span class="price">2,500 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>باكدج VIB</b><span>أعلى مستوى دلع بتوقيع معتصم</span></div><span class="price">3,000 <small>ج</small></span></div>
+      <p style="margin-top:12px">الساونا والجاكوزي في فرعي المهندسين.</p>
+    </div>
+  </div>
+
+  <div class="cat-block" data-block="moh">
+    <div class="card">
+      <h3>صالون المهندسين — أسعار مختصرة <span class="real-tag">أسعار مؤكدة</span></h3>
+      <div class="price-row"><div class="name"><b>قص شعر</b></div><span class="price">250 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>دقن</b></div><span class="price">200 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>قص أطفال</b></div><span class="price">150 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>صبغة شعر</b></div><span class="price">300 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>صبغة سيلفر</b></div><span class="price">من 750 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>بروتين</b></div><span class="price">من 900 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>تنظيف بشرة</b><span>حسب المستوى حتى VIP</span></div><span class="price">500 – 1,500 <small>ج</small></span></div>
+    </div>
+  </div>
+
+  <div class="cat-block" data-block="nasr">
+    <div class="card">
+      <h3>صالون مدينة نصر — أسعار مختصرة <span class="real-tag">أسعار مؤكدة</span></h3>
+      <div class="price-row"><div class="name"><b>قص شعر</b></div><span class="price">200 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>دقن</b></div><span class="price">100 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>استشوار</b></div><span class="price">150 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>تنظيف بشرة بخار</b></div><span class="price">300 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>تنظيف ميديكال 10 مراحل</b></div><span class="price">1,000 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>صبغة</b></div><span class="price">200 <small>ج</small></span></div>
+      <div class="price-row"><div class="name"><b>بروتين</b></div><span class="price">من 700 <small>ج</small></span></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">الفروع الثلاثة</h3>
+  <div class="grid g3">
+    <div class="card"><h3>المهندسين — الترسانة</h3><p>بجوار البوابة الرئيسية لنادي الترسانة وأمام نادي الزمالك. ساونا وجاكوزي.</p></div>
+    <div class="card"><h3>المهندسين — أحمد عرابي</h3><p>آخر امتداد شارع أحمد عرابي بجوار محطة مصر الصعيد الجديدة. ساونا وجاكوزي.</p></div>
+    <div class="card"><h3>مدينة نصر — مصطفى النحاس</h3><p>شارع مصطفى النحاس بجوار مدرسة المنهل.</p></div>
+  </div>
+</section>
+
+<!-- ============ STOCK ============ -->
+<section class="panel" id="panel-stock" role="tabpanel">
+  <div class="panel-head">
+    <h2>المخزون والموردون</h2>
+    <p>خامات الشبكية وSMP والصالون مربوطة بالخدمات: كل خدمة تخصم خاماتها، وكل صنف له حد تنبيه قبل ما يخلص ويعطل الشغل.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>أصناف وحدود تنبيه</h3><p>كمية كل صنف في كل فرع، وحد أدنى ينبه قبل النفاد.</p></div>
+    <div class="card"><h3>خصم تلقائي بالخدمة</h3><p>تركيب شبكية أو جلسة SMP أو باكدج عريس يخصم خاماته من مخزون الفرع.</p></div>
+    <div class="card"><h3>موردون وإعادة طلب</h3><p>طلب شراء جاهز عند الوصول لحد التنبيه، بسجل أسعار كل مورد.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>تنبيهات مخزون <span class="demo-tag">مثال تجريبي</span></h3>
+    <div class="row"><div class="body"><b>خامات تركيب شبكية — فرع المهندسين</b><span>اقتربت من حد التنبيه · طلب شراء جاهز للاعتماد</span></div><span class="pill wait">إعادة طلب</span></div>
+    <div class="row"><div class="body"><b>مستهلكات تنظيف بشرة — مدينة نصر</b><span>كمية كافية لأسبوعين حسب معدل الاستهلاك</span></div><span class="pill ok">مستقر</span></div>
+  </div>
+</section>
+
+<!-- ============ STAFF ============ -->
+<section class="panel" id="panel-staff" role="tabpanel">
+  <div class="panel-head">
+    <h2>الموظفون والصلاحيات</h2>
+    <p>كل واحد بحسابه وصلاحياته وسجل أفعاله: المالك يشوف كل حاجة، المدير يدير التشغيل، والموظف يشوف شغله بس. ورديات وحضور ورواتب وعمولات وتقييم أداء.</p>
+  </div>
+
+  <div class="matrix" role="table" aria-label="مصفوفة الصلاحيات">
+    <div class="mrow head"><span>الصلاحية</span><span class="c">المالك</span><span class="c">المدير</span><span class="c">الموظف</span></div>
+    <div class="mrow"><span>المالية والربح والخزينة</span><span class="c yes">✓</span><span class="c yes">✓</span><span class="c no">—</span></div>
+    <div class="mrow"><span>الحجوزات والعملاء</span><span class="c yes">✓</span><span class="c yes">✓</span><span class="c yes">حجوزاته</span></div>
+    <div class="mrow"><span>الإعلانات والصرف</span><span class="c yes">✓</span><span class="c yes">✓</span><span class="c no">—</span></div>
+    <div class="mrow"><span>اعتماد خصومات واسترجاعات</span><span class="c yes">✓</span><span class="c yes">بحد</span><span class="c no">—</span></div>
+    <div class="mrow"><span>الأسعار والكتالوج</span><span class="c yes">✓</span><span class="c yes">✓</span><span class="c no">عرض فقط</span></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>ورديات وحضور</h3><p>جدول كل فرع، كشف تعارض المواعيد، وحضور وانصراف وغياب.</p></div>
+    <div class="card"><h3>رواتب وعمولات</h3><p>راتب ثابت + عمولة خدمة محسوبة من الحجوزات الفعلية، وكشف راتب لكل موظف.</p></div>
+    <div class="card"><h3>تقييم أداء</h3><p>حجوزات ومبيعات وشكاوى وحضور كل موظف في صورة واحدة عادلة.</p></div>
+  </div>
+</section>
+
+<!-- ============ REPORTS ============ -->
+<section class="panel" id="panel-reports" role="tabpanel">
+  <div class="panel-head">
+    <h2>التقارير</h2>
+    <p>تقرير مالك يومي واحد، ومقارنات شهر بشهر وفرع بفرع وخدمة بخدمة — القرار مبني على أرقام مش انطباعات.</p>
+  </div>
+
+  <div class="card">
+    <h3>تقرير المالك اليومي <span class="demo-tag">مثال تجريبي</span></h3>
+    <div class="row"><div class="body"><b>حجوزات اليوم وإيراده</b><span>مقارنة بنفس اليوم الأسبوع اللي فات</span></div><span class="pill info">ملخص</span></div>
+    <div class="row"><div class="body"><b>محادثات جديدة وكم اتحولت لحجوزات</b><span>من كل صفحة ومصدر</span></div><span class="pill info">ملخص</span></div>
+    <div class="row"><div class="body"><b>أهم 3 قرارات مطلوبة بكرة</b><span>اعتماد صرف، طلب مخزون، متابعة شكوى</span></div><span class="pill wait">قرار</span></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>مقارنة الفروع</h3><p>إيراد وحجوزات وصافي كل فرع، وترتيب الفروع والخدمات والمصادر.</p></div>
+    <div class="card"><h3>توقع نهاية الشهر</h3><p>من إيقاع الحجوزات والصرف الحالي، مع تنبيه خطر بدري لو الاتجاه غلط.</p></div>
+    <div class="card"><h3>جودة البيانات</h3><p>كشف المكررين والنواقص، ونسخ احتياطي شامل وسجل تدقيق لكل تعديل.</p></div>
+  </div>
+</section>
+
+<!-- ============ AUTOMATION ============ -->
+<section class="panel" id="panel-automation" role="tabpanel">
+  <div class="panel-head">
+    <h2>الأتمتة وn8n</h2>
+    <p>وكيل واتساب وأتمتة تربط المحادثة بالنظام: العميل يسأل، الرد يوصل، الحجز يتسجل، والتذكير يتبعت — من غير ما حد ينسى. الربط الفعلي مرحلة لاحقة بعد الاعتماد، وده نموذج تجريبي للفكرة.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>محاكاة سير العمل <span class="demo-tag">تجريبي — غير مربوط فعليًا</span></h3>
+      <div class="flow" id="flow" style="margin-top:14px">
+        <div class="node"><div class="dot">1</div><div class="txt"><b>عميل يبعت واتساب</b><span>يسأل عن سعر الشبكية أو باكدج عريس</span></div></div>
+        <div class="node"><div class="dot">2</div><div class="txt"><b>وكيل الرد يرد بالسعر المعتمد</b><span>من الكتالوج نفسه، من غير أسعار من عنده</span></div></div>
+        <div class="node"><div class="dot">3</div><div class="txt"><b>الحجز يدخل النظام تلقائيًا</b><span>عميل وخدمة وفرع وميعاد، وتنبيه فوري للمدير</span></div></div>
+        <div class="node"><div class="dot">4</div><div class="txt"><b>تذكير قبل الميعاد ومتابعة بعده</b><span>تأكيد حضور، ثم صيانة أو جلسة تالية</span></div></div>
+        <div class="node"><div class="dot">5</div><div class="txt"><b>النتيجة تظهر في التقارير</b><span>محادثة ← حجز ← دفع، كلها مربوطة بمصدرها</span></div></div>
+      </div>
+      <button class="btn gold" id="runFlow" type="button">شغّل المحاكاة التجريبية</button>
+      <p id="flowStatus" style="margin-top:10px" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>قواعد أتمتة جاهزة للاعتماد</h3>
+        <ul class="ticks">
+          <li>تذكير قبل الحجز بيوم وقبل الميعاد بساعات</li>
+          <li>متابعة اللي سأل ومحجزش بعد مهلة متفق عليها</li>
+          <li>تنبيه صيانة شبكية وجلسة SMP التالية</li>
+          <li>تنبيه مخزون وطلب شراء عند حد التنبيه</li>
+          <li>تقرير مالك يومي تلقائي بأهم 3 قرارات</li>
+        </ul>
+      </div>
+      <div class="note" style="margin-top:14px"><b>مهم:</b> الأتمتة وn8n في نسخة العرض دي نموذج توضيحي فقط. الربط الحقيقي بالواتساب والحسابات يتم في مرحلة تالية وباعتماد صاحب البراند.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPS ============ -->
+<section class="panel" id="panel-ops" role="tabpanel">
+  <div class="panel-head">
+    <h2>مركز العمليات والإضافات</h2>
+    <p>كل اللي صاحب براند بثلاثة فروع وثلاث خدمات ممكن يحتاجه، في نفس النظام ومن غير ملفات متفرقة.</p>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h3>نقطة بيع سريعة</h3><p>خدمة ومنتج وخصم ودفع وفاتورة في شاشة واحدة عند الكاشير.</p></div>
+    <div class="card"><h3>فواتير وإيصالات</h3><p>فاتورة من الحجز مباشرة، عربون ومتبقٍ واسترجاع باعتماد.</p></div>
+    <div class="card"><h3>ضمانات وصيانة</h3><p>ضمان الشبكية بمدته، مواعيد الصيانة، وجلسات SMP المتتابعة.</p></div>
+    <div class="card"><h3>بطاقات هدايا وعضويات</h3><p>رصيد ونقاط وعضويات باقات، بحدود استخدام واضحة.</p></div>
+    <div class="card"><h3>شكاوى واسترجاعات</h3><p>تسجيل ومتابعة واعتماد، وربطها بملف العميل والموظف.</p></div>
+    <div class="card"><h3>صور قبل وبعد</h3><p>مربوطة بملف العميل، ولا نشر من غير موافقة مكتوبة.</p></div>
+    <div class="card"><h3>أصول وصيانة ومستندات</h3><p>أجهزة وفروع وتراخيص بتنبيه قبل انتهاء أي مستند.</p></div>
+    <div class="card"><h3>تقويم تسويق ومنافسين</h3><p>مواسم وعروض وملاحظات منافسين في مكان واحد.</p></div>
+    <div class="card"><h3>اعتمادات وسجل تدقيق</h3><p>كل خصم واسترجاع وصرف باعتماد، وكل حركة مسجلة بصاحبها.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>حجز أونلاين — المرحلة الجاية</h3>
+    <p>العميل يختار الخدمة والفرع والميعاد ويدفع عربون، والحجز ينزل في النظام مباشرة. النموذج التجريبي جاهز داخل النظام، والتفعيل الحقيقي بعد الاعتماد والربط.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>عشان النظام يشتغل فعليًا بكامل قوته</h2>
+    <p>الكتالوج والفروع وخط أساس الصفحات جاهزين بالفعل. اللي ناقص بيانات تشغيل يدخلها المدير مرة واحدة:</p>
+    <ol>
+      <li>الموظفون: الاسم والفرع والوظيفة والراتب والعمولة</li>
+      <li>ساعات عمل وسعة كل فرع اليومية</li>
+      <li>الحجوزات والعملاء الحاليون</li>
+      <li>المصروفات الثابتة ورصيد الخزينة الافتتاحي</li>
+      <li>أصناف المخزون وكمياتها والموردون</li>
+      <li>الأهداف الشهرية لكل خدمة وفرع، ومسؤول الرد على كل رقم واتساب</li>
+    </ol>
+    <p class="fine">نسخة عرض للتصفح فقط: لا تعديل ولا حفظ ولا بيانات عملاء. الأرقام الحقيقية الوحيدة هي خط أساس الصفحات (195,790 مشاهدة و1,076 محادثة في 30 يوم) وأسعار الكتالوج المؤكدة، وكل مثال تشغيلي موسوم «تجريبي».</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      var target = document.getElementById('panel-' + tab.getAttribute('data-panel'));
+      if(target){ target.classList.add('active'); }
+      var nav = document.querySelector('.nav-shell');
+      var mainTop = document.querySelector('main').offsetTop;
+      var offset = window.innerWidth >= 900 ? nav.offsetHeight + 8 : 8;
+      window.scrollTo({top: Math.max(0, mainTop - offset), behavior:'smooth'});
+    });
+  });
+
+  var filters = document.querySelectorAll('.filter-btn');
+  var blocks = document.querySelectorAll('.cat-block');
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      blocks.forEach(function(block){
+        block.classList.toggle('show', block.getAttribute('data-block') === btn.getAttribute('data-cat'));
+      });
+    });
+  });
+
+  var runBtn = document.getElementById('runFlow');
+  var status = document.getElementById('flowStatus');
+  var nodes = document.querySelectorAll('#flow .node');
+  var timer = null;
+  runBtn.addEventListener('click', function(){
+    if(timer){ clearInterval(timer); }
+    nodes.forEach(function(n){ n.classList.remove('done','running'); });
+    runBtn.disabled = true;
+    status.textContent = 'المحاكاة شغالة…';
+    var i = 0;
+    function step(){
+      if(i > 0){ nodes[i-1].classList.remove('running'); nodes[i-1].classList.add('done'); }
+      if(i >= nodes.length){
+        clearInterval(timer); timer = null;
+        runBtn.disabled = false;
+        runBtn.textContent = 'شغّل المحاكاة تاني';
+        status.textContent = 'خلصت المحاكاة: من أول رسالة واتساب لحد التقرير، كل خطوة متسجلة. ده نموذج تجريبي — الربط الفعلي بعد الاعتماد.';
+        return;
+      }
+      nodes[i].classList.add('running');
+      i++;
+    }
+    step();
+    timer = setInterval(step, 900);
+  });
+})();
+</script>
+</body>
+</html>
